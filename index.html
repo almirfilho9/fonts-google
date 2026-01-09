@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catálogo Oficial de 1.917 Famílias de Fontes Google</title>
+  <style>
+    /* Estilos Gerais */
+    html { font-size: clamp(14px, 1.3vw, 18px); }
+    body { background: #fffefa; color: #16304c; font-family: Arial, sans-serif; margin: 0; padding: 0; padding-bottom: 150px; }
+
+    /* Grid e Cards */
+    .fonts-grid { 
+      display: flex; flex-wrap: wrap; justify-content: center; 
+      gap: 22px; max-width: 1524px; margin: 0 auto 26px auto; 
+    }
+    .font-card { 
+      flex: 1 1 315px; min-width: 260px; max-width: 350px; 
+      background: #f7f9fb; border-radius: 12px; box-shadow: 0 3px 14px #0b234210; 
+      padding: 20px 30px; border-left: 7px solid #4676d7; 
+      display: flex; flex-direction: column; transition: transform 0.2s;
+      position: relative;
+    }
+    .font-card:hover { transform: translateY(-3px); }
+
+    .font-demo { font-size: 2.1em; line-height: 1.14; margin: 8px 0 5px 0; word-break: break-word; min-height: 80px; }
+    .font-name { font-size: 1.13em; color: #3d5a96; margin-top: 3px; margin-bottom: 18px; letter-spacing: 1px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; padding-right: 35px; }
+    .font-link { text-decoration: none; color: #3d5a96; border-bottom: 1px dotted #3d5a96; }
+    
+    .category-badge { font-size: 0.65em; font-weight: normal; color: #888; background: #eceff4; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+
+    /* Botão de Favorito (Coração) */
+    .wish-btn {
+      position: absolute; top: 18px; right: 20px;
+      background: none; border: none; font-size: 1.4em;
+      cursor: pointer; color: #ccc; transition: transform 0.2s, color 0.2s;
+      padding: 5px; line-height: 1;
+    }
+    .wish-btn.active { color: #e74c3c; transform: scale(1.2); }
+    
+    /* Botão Copiar CSS */
+    .copy-btn {
+      margin-top: 15px; background: #eee; border: none; padding: 8px; border-radius: 6px;
+      font-size: 0.75em; cursor: pointer; color: #666; font-weight: bold; transition: 0.2s;
+    }
+    .copy-btn:hover { background: #4676d7; color: white; }
+
+    /* Filtros e Tags */
+    .catalog-info { text-align: center; margin: 22px auto 10px auto; font-size: 1.03em; color: #3d5a96CC; }
+    .filter-tags { text-align: center; margin-bottom: 30px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 0 10px; }
+    .tag-btn { background: #f0f2f5; border: 1px solid #d6dbe4; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 0.85em; transition: 0.2s; color: #555; }
+    .tag-btn:hover { background: #4676d7; color: white; border-color: #4676d7; }
+    .tag-btn.fav-tag { background: #fff0f0; border-color: #ffcccc; color: #e74c3c; font-weight: bold; }
+    .cls { background:#333 !important; color: #fff !important; border: none !important; }
+
+    .loading { color: #888; text-align: center; font-weight: bold; margin: 20px; }
+
+    /* Toolbar Fixa */
+    #toolbar {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 22px; 
+      z-index: 2000; background: white; box-shadow: 0 10px 40px rgba(0,0,0,0.2); 
+      border-radius: 15px; padding: 15px; border: 1px solid #dde0ee; 
+      width: 90%; max-width: 850px; display: flex; gap: 12px; flex-wrap: wrap; 
+      justify-content: center; align-items: center;
+    }
+    #toolbar input { padding: 10px; border-radius: 8px; border: 1px solid #d6d2e5; font-size: 14px; outline: none; }
+    #toolbar input:focus { border-color: #4676d7; box-shadow: 0 0 5px rgba(70,118,215,0.3); }
+    #toolbar button { 
+      padding: 10px 20px; border-radius: 8px; border: none; 
+      background: #4676d7; color: white; cursor: pointer; font-weight: bold; 
+    }
+
+    @media (max-width: 650px) {
+      .font-card { max-width: 95vw; }
+      #toolbar { flex-direction: column; width: 85%; bottom: 10px; padding: 10px; }
+      #toolbar input { width: 100%; }
+      .filter-tags { display: none; } /* Esconde tags no mobile para não ocupar tela */
+    }
+
+    h1 { text-align:center; margin:36px 0 8px 0; color: #16304c; }
+    footer { text-align:center; margin:34px auto 100px auto; color:#b0b8ca; }
+    .flex1 { flex: 1; }
+    .flex2 { flex: 2; }
+    .filter-tags {
+      font-size: 0.6em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Catálogo Oficial de Fontes Google</h1>
+  <div class="catalog-info" id="stats">Carregando...</div>
+
+
+
+  <div class="loading" id="loadingMsg">Iniciando catálogo...</div>
+  <div class="fonts-grid" id="fontsGrid"></div>
+
+  <div id="toolbar">
+    <input id="searchInput" class="flex1" list="categoryHints" type="text" placeholder="🔍 Nome, Estilo, Idioma ou Peso...">
+    <datalist id="categoryHints">
+      <option value="Sans-serif">Limpas e modernas</option>
+      <option value="Serif">Clássicas com serifa</option>
+      <option value="Handwriting">Escrita à mão</option>
+      <option value="Monospace">Código/Máquina</option>
+      <option value="Latin">Suporte Latim</option>
+      <option value="700">Fontes com Negrito</option>
+    </datalist>
+
+    <input id="customSampleInput" class="flex2" type="text" placeholder="✏️ Teste seu texto..." value="The quick brown fox jumps over the lazy dog.">
+    <button id="updateBtn">Atualizar</button>
+
+    <div class="filter-tags">
+      <span class="tag-btn fav-tag" onclick="filterFavorites()">❤️ Meus Favoritos</span>
+      <span class="tag-btn cls" onclick="quickFilter('')">✨ Ver Todas</span>
+      <span class="tag-btn" onclick="quickFilter('sans-serif')">#Sans</span>
+      <span class="tag-btn" onclick="quickFilter('serif')">#Serif</span>
+      <span class="tag-btn" onclick="quickFilter('handwriting')">#Escrita</span>
+      <span class="tag-btn" onclick="quickFilter('display')">#Títulos</span>
+      <span class="tag-btn" onclick="quickFilter('monospace')">#Código</span>
+      <span class="tag-btn" onclick="quickFilter('latin')">#Latim</span>
+      <span class="tag-btn" onclick="quickFilter('arabic')">#Árabe</span>
+      <span class="tag-btn" onclick="quickFilter('700')">#Negrito</span>
+      <span class="tag-btn" onclick="quickFilter('italic')">#Itálico</span>
+    </div>
+
+
+
+  </div>
+
+  <footer>
+    Catálogo Oficial Google Fonts &copy; 2026 • 1.917 famílias de fontes
+  </footer>
+
+  <script src="fontes-completas.js"></script>
+
+<script>
+    let sampleText = "The quick brown fox jumps over the lazy dog.";
+    let allFonts = typeof baseFontFamilies !== 'undefined' ? baseFontFamilies : [];
+    let filteredFonts = [...allFonts];
+    let loaded = 0;
+    const step = 20; 
+    let isLoading = false;
+
+    // Favoritos
+    let wishlist = JSON.parse(localStorage.getItem('fontWishlist')) || [];
+
+    const grid = document.getElementById("fontsGrid");
+    const stats = document.getElementById("stats");
+
+    function updateStats() {
+      stats.innerText = `Mostrando ${filteredFonts.length} de ${allFonts.length} famílias.`;
+    }
+
+    function toggleWishlist(family, btn) {
+        const idx = wishlist.indexOf(family);
+        if (idx > -1) {
+            wishlist.splice(idx, 1);
+            btn.classList.remove('active');
+            btn.innerText = '♡';
+        } else {
+            wishlist.push(family);
+            btn.classList.add('active');
+            btn.innerText = '❤️';
+        }
+        localStorage.setItem('fontWishlist', JSON.stringify(wishlist));
+    }
+
+    function copyCSS(family) {
+        const css = `font-family: '${family}', sans-serif;`;
+        navigator.clipboard.writeText(css);
+        alert(`Copiado: ${css}`);
+    }
+
+    function createFontCard(fontObj) {
+        const family = fontObj.f;
+        const category = fontObj.c;
+        const isFav = wishlist.includes(family);
+        
+        const card = document.createElement("div");
+        card.className = "font-card";
+        card.innerHTML = `
+            <button class="wish-btn ${isFav ? 'active' : ''}" onclick="toggleWishlist('${family}', this)">
+                ${isFav ? '❤️' : '♡'}
+            </button>
+            <div class="font-name">
+                <a class="font-link" href="https://fonts.google.com/specimen/${family.replace(/ /g, "+")}" target="_blank">${family}</a>
+                <span class="category-badge">${category}</span>
+            </div>
+            <div class="font-demo" style="font-family: '${family}', sans-serif;">${sampleText}</div>
+            <button class="copy-btn" onclick="copyCSS('${family}')">📋 COPIAR CSS</button>
+        `;
+        return card;
+    }
+
+    function injectFontLink(fontObj) {
+        const family = fontObj.f;
+        const fontId = `f-${family.replace(/\s+/g, '-').toLowerCase()}`;
+        if (!document.getElementById(fontId)) {
+            const link = document.createElement('link');
+            link.id = fontId;
+            link.rel = 'stylesheet';
+            link.href = `https://fonts.googleapis.com/css2?family=${family.replace(/\s+/g, '+')}&display=swap`;
+            document.head.appendChild(link);
+        }
+    }
+
+    function loadMoreFonts() {
+        if (isLoading || loaded >= filteredFonts.length) return;
+        isLoading = true;
+        const nextBatch = filteredFonts.slice(loaded, loaded + step);
+        nextBatch.forEach(fontObj => {
+            injectFontLink(fontObj);
+            grid.appendChild(createFontCard(fontObj));
+        });
+        loaded += step;
+        isLoading = false;
+        document.getElementById("loadingMsg").style.display = loaded >= filteredFonts.length ? "none" : "block";
+        updateStats();
+    }
+
+    function applyChanges() {
+        const searchVal = document.getElementById('searchInput').value.toLowerCase();
+        sampleText = document.getElementById('customSampleInput').value || "Texto de exemplo";
+
+        filteredFonts = allFonts.filter(font => 
+            font.f.toLowerCase().includes(searchVal) || 
+            font.c.toLowerCase().includes(searchVal) ||
+            (font.s && font.s.toLowerCase().includes(searchVal)) ||
+            (font.v && font.v.toLowerCase().includes(searchVal))
+        );
+        
+        loaded = 0;
+        grid.innerHTML = "";
+        // window.scrollTo(0, 0);
+        loadMoreFonts();
+    }
+
+    function filterFavorites() {
+        document.getElementById('searchInput').value = "";
+        filteredFonts = allFonts.filter(font => wishlist.includes(font.f));
+        loaded = 0;
+        grid.innerHTML = filteredFonts.length ? "" : "<p style='margin:50px; color:#888;'>Nenhum favorito encontrado.</p>";
+        loadMoreFonts();
+    }
+
+    function quickFilter(cat) {
+        document.getElementById('searchInput').value = cat;
+        applyChanges();
+    }
+
+    document.getElementById('updateBtn').addEventListener('click', applyChanges);
+    document.getElementById('searchInput').addEventListener('input', () => {
+        clearTimeout(window.searchTimeout);
+        window.searchTimeout = setTimeout(applyChanges, 400);
+    });
+
+    window.addEventListener("scroll", () => {
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 1000) {
+            loadMoreFonts();
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        if(allFonts.length === 0) {
+            document.getElementById("loadingMsg").innerHTML = "❌ Base de dados não carregada.";
+        } else {
+            loadMoreFonts();
+        }
+    });
+</script>
+</body>
+</html>
